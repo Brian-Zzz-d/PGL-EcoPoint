@@ -1,6 +1,6 @@
 # 🌱 EcoPoint — Plataforma de Gestión y Reciclaje de Residuos
 
-Repositorio oficial del proyecto **EcoPoint**, dividido en dos módulos independientes dentro de la misma arquitectura: la aplicación móvil nativa para Android (**PGL**) y el servidor REST API (**PGV**).
+Repositorio oficial del proyecto intermodular **EcoPoint**, estructurado en dos módulos independientes que integran los contenidos de **PGL** (Cliente Móvil), **PGV** (Servicios REST) y **AED** (Persistencia y Acceso a Datos).
 
 ---
 
@@ -8,14 +8,14 @@ Repositorio oficial del proyecto **EcoPoint**, dividido en dos módulos independ
 
 ```text
 PGL-EcoPoint/
-├── front-pgl/          # Aplicación Android nativa (Kotlin, MVVM, XML Views + Jetpack Compose)
-├── back-pgv/           # API REST Backend (Endpoints CRUD, validaciones y relación N:M)
+├── front-pgl/          # Aplicación Android nativa (PGL: Kotlin, MVVM, XML Views + Jetpack Compose)
+├── back-pgv/           # Backend API REST y Persistencia (PGV: Endpoints HTTP | AED: JPA/ORM, BBDD y relación N:M)
 └── README.md           # Documentación general del proyecto
 ```
 
 ---
 
-## 📱 Módulo 1: Aplicación Móvil (`front-pgl`)
+## 📱 Módulo 1: Aplicación Móvil (`front-pgl` — PGL)
 
 Cliente móvil desarrollado en **Android Studio** con **Kotlin** siguiendo el patrón arquitectónico **MVVM** (*Model-View-ViewModel*).
 
@@ -41,9 +41,13 @@ Cliente móvil desarrollado en **Android Studio** con **Kotlin** siguiendo el pa
 
 ---
 
-## ⚙️ Módulo 2: Backend API REST (`back-pgv`)
+## ⚙️ Módulo 2: Backend API REST y Persistencia (`back-pgv` — PGV & AED)
 
-Servidor encargado de la lógica de negocio, persistencia de datos, validaciones y gestión de relaciones **N:M** entre entidades.
+Servidor encargado tanto de la exposición de servicios en red (**PGV**) como de la gestión de base de datos, mapeo objeto-relacional y lógica de persistencia (**AED**).
+
+### Arquitectura por Módulos
+* **Capa de Servicios y Comunicación (PGV):** Controladores REST (`@RestController`), gestión de peticiones/respuestas HTTP (`GET`, `POST`, `PUT`, `DELETE`), códigos de estado y validación de entrada.
+* **Capa de Acceso a Datos (AED):** Entidades mapeadas mediante ORM (JPA/Hibernate), repositorios de consulta, conexión a la base de datos relacional y gestión de integridad referencial incluyendo relación **N:M**.
 
 ### Endpoints Principales
 
@@ -58,7 +62,7 @@ Servidor encargado de la lógica de negocio, persistencia de datos, validaciones
 * `PUT /api/residuos/{id}` — Actualiza los datos de un residuo existente.
 * `DELETE /api/residuos/{id}` — Elimina un residuo por su identificador.
 
-#### Relación N:M (Puntos de Reciclaje / Categorías / Favoritos)
+#### Relación N:M (Persistencia AED / Endpoints PGV)
 * `GET /api/usuarios/{id}/residuos` — Consulta los elementos asociados mediante la tabla intermedia N:M.
 * `POST /api/usuarios/{id}/residuos/{residuoId}` — Asocia ambas entidades en la relación N:M.
 * `DELETE /api/usuarios/{id}/residuos/{residuoId}` — Elimina la asociación N:M.
@@ -72,10 +76,10 @@ Servidor encargado de la lógica de negocio, persistencia de datos, validaciones
 }
 ```
 
-### Puesta en marcha (Backend)
+### Puesta en marcha (Backend y Base de Datos)
 1. Abrir la carpeta `back-pgv/` desde **IntelliJ IDEA**.
-2. Verificar las credenciales de conexión a la base de datos en el archivo de configuración (`application.properties` / `application.yml`).
-3. Ejecutar la clase principal de la aplicación.
+2. Verificar las credenciales y URL de conexión a la base de datos en el archivo de configuración (`application.properties` / `application.yml`).
+3. Ejecutar la clase principal de la aplicación para levantar el servidor y generar/validar el esquema de datos.
 
 ---
 
